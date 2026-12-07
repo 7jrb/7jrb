@@ -5,9 +5,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/7jrb"><img src="https://img.shields.io/github/followers/7jrb?style=for-the-badge&logo=github&label=Followers&color=E07A5F&labelColor=1A1412" alt="Followers"/></a>
-  <a href="https://discord.gg/7jrb"><img src="https://img.shields.io/badge/Discord-7jrb-5865F2?style=for-the-badge&logo=discord&logoColor=white&labelColor=1A1412" alt="Discord"/></a>
-  <a href="https://www.youtube.com/c/tevadyt"><img src="https://img.shields.io/badge/YouTube-tevadyt-FF0000?style=for-the-badge&logo=youtube&logoColor=white&labelColor=1A1412" alt="YouTube"/></a>
+  <a href="https://github.com/7jrb"><img src="./badges/followers.svg" alt="Followers"/></a>
+  <a href="https://discord.gg/7jrb"><img src="./badges/discord.svg" alt="Discord"/></a>
+  <a href="https://www.youtube.com/c/tevadyt"><img src="./badges/youtube.svg" alt="YouTube"/></a>
   <img src="https://komarev.com/ghpvc/?username=7jrb&label=Profile%20views&color=D8B98A&style=for-the-badge" alt="Profile views"/>
 </p>
 
@@ -34,9 +34,9 @@
 <p align="center"><b>Run every Claude account at once. See every limit. Move your session in one click.</b></p>
 
 <p align="center">
-  <a href="https://github.com/7jrb/cladx-switcher/releases/latest"><img src="https://img.shields.io/github/v/release/7jrb/cladx-switcher?style=for-the-badge&label=Download&color=E07A5F&labelColor=1A1412&logo=windows11&logoColor=white" alt="Download the latest release"/></a>
-  <a href="https://github.com/7jrb/cladx-switcher/stargazers"><img src="https://img.shields.io/github/stars/7jrb/cladx-switcher?style=for-the-badge&color=D8B98A&labelColor=1A1412&logo=github" alt="Stars"/></a>
-  <a href="https://github.com/7jrb/cladx-switcher/blob/main/LICENSE"><img src="https://img.shields.io/github/license/7jrb/cladx-switcher?style=for-the-badge&color=8F877D&labelColor=1A1412" alt="License"/></a>
+  <a href="https://github.com/7jrb/cladx-switcher/releases/latest"><img src="./badges/release.svg" alt="Download the latest release"/></a>
+  <a href="https://github.com/7jrb/cladx-switcher/stargazers"><img src="./badges/stars.svg" alt="Stars"/></a>
+  <a href="https://github.com/7jrb/cladx-switcher/blob/main/LICENSE"><img src="./badges/license.svg" alt="License"/></a>
 </p>
 
 | What you get | How |
@@ -72,8 +72,8 @@
 </p>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/7jrb/7jrb/output/snake-dark.svg"/>
-  <img src="https://raw.githubusercontent.com/7jrb/7jrb/output/snake.svg" alt="A snake eating my contribution graph" width="100%"/>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/snake-dark.svg"/>
+  <img src="./assets/snake.svg" alt="A snake eating my contribution graph" width="100%"/>
 </picture>
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:1A1412,100:E07A5F&height=110&section=footer" alt="" width="100%"/>
