@@ -1,79 +1,51 @@
-<img src="./header.svg" alt="Tevad: AI engineer, building Cladx Switcher" width="100%"/>
+<img src="./assets/portrait.svg" width="320" align="right" alt="Tevad, AI engineer in Riyadh. Glowing outline of a boy looking up with a butterfly on his nose.">
+
+### <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/h-hi-dark.svg"><img src="./assets/h-hi.svg" width="300" alt="Hi, I'm Tevad"></picture>
+
+```python
+tevad = {
+    "role":  "AI engineer",
+    "base":  "Riyadh",
+    "code":  ["Python", "C++", "Rust", "JavaScript", "HTML"],
+    "tools": ["React", "MongoDB", "Docker", "Git"],
+    "ships": "GitHub Actions",
+}
+```
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/h-about-dark.svg"><img src="./assets/h-about.svg" width="490" alt="about"></picture>
+
+I build desktop tools around Claude and AI coding agents, and I like apps that feel fast. On the side I make Roblox games.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/h-code-dark.svg"><img src="./assets/h-code.svg" width="490" alt="things I code with"></picture>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/tool-claude-dark.svg"><img src="./assets/tool-claude.svg" height="34" alt="Claude Code"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/tool-qt-dark.svg"><img src="./assets/tool-qt.svg" height="34" alt="Qt"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/tool-spark-dark.svg"><img src="./assets/tool-spark.svg" height="34" alt="Spark"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/tool-airflow-dark.svg"><img src="./assets/tool-airflow.svg" height="34" alt="Airflow"></picture>
+
+<br clear="right">
 
 <p align="center">
-  <a href="https://github.com/7jrb/cladx-switcher"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=2600&pause=900&color=E07A5F&center=true&vCenter=true&width=640&lines=AI+engineer+from+Riyadh+%F0%9F%87%B8%F0%9F%87%A6;I+build+tools+for+Claude+power+users+%E2%9A%A1;Many+Claude+accounts%2C+one+window;Your+session+moves+when+the+limit+hits" alt="AI engineer from Riyadh. I build tools for Claude power users."/></a>
+  <img src="./assets/stack-python.svg" width="160" alt="Python">
+  <img src="./assets/stack-cpp.svg" width="160" alt="C++">
+  <img src="./assets/stack-rust.svg" width="160" alt="Rust">
+  <img src="./assets/stack-js.svg" width="160" alt="JavaScript">
+  <img src="./assets/stack-html.svg" width="160" alt="HTML">
+  <img src="./assets/stack-react.svg" width="160" alt="React">
+  <img src="./assets/stack-mongodb.svg" width="160" alt="MongoDB">
+  <img src="./assets/stack-docker.svg" width="160" alt="Docker">
+  <img src="./assets/stack-git.svg" width="160" alt="Git">
+  <img src="./assets/stack-actions.svg" width="160" alt="GitHub Actions">
 </p>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/h-activity-dark.svg"><img src="./assets/h-activity.svg" width="490" alt="activity"></picture>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/activity-dark.svg"><img src="./assets/activity.svg" width="100%" alt="Contributions in the last year, week by week"></picture>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/snake-dark.svg"><img src="./assets/snake.svg" width="100%" alt="A snake eating my contribution graph"></picture>
+
+<br>
 
 <p align="center">
-  <a href="https://github.com/7jrb"><img src="./badges/followers.svg" alt="Followers"/></a>
-  <a href="https://discord.gg/7jrb"><img src="./badges/discord.svg" alt="Discord"/></a>
-  <a href="https://www.youtube.com/c/tevadyt"><img src="./badges/youtube.svg" alt="YouTube"/></a>
-  <img src="https://komarev.com/ghpvc/?username=7jrb&label=Profile%20views&color=D8B98A&style=for-the-badge" alt="Profile views"/>
+  <a href="https://discord.com/users/160827069205446658"><img src="./assets/link-discord.svg" height="34" alt="Discord"></a>
+  <a href="https://www.instagram.com/_tevad/"><img src="./assets/link-instagram.svg" height="34" alt="Instagram"></a>
 </p>
 
-<img align="right" width="330" src="./character.jpg" alt="Anime-style illustration of a white-haired developer coding with lightning at his fingertips"/>
-
-### ⚡ About me
-
-- 🤖 **AI engineer** from Riyadh, building tools around Claude and AI coding agents
-- 🚀 Shipping **[Cladx Switcher](https://github.com/7jrb/cladx-switcher)**: every Claude account in one window
-- 🖥️ I like desktop apps that feel fast: Python, Qt and QML
-- 🎮 On the side: Roblox games in Luau
-- 💬 Ask me about **Claude Code**, multi-account workflows, and Python desktop apps
-- 📫 Fastest way to reach me: **[Discord](https://discord.gg/7jrb)**
-
-<br clear="right"/>
-
----
-
-### 🔥 Featured project
-
-<a href="https://github.com/7jrb/cladx-switcher"><img src="https://raw.githubusercontent.com/7jrb/cladx-switcher/main/docs/img/accounts.webp" alt="Cladx Switcher: one glowing card per Claude account, each with its usage rings" width="100%"/></a>
-
-<h3 align="center"><a href="https://github.com/7jrb/cladx-switcher">Cladx Switcher</a></h3>
-<p align="center"><b>Run every Claude account at once. See every limit. Move your session in one click.</b></p>
-
-<p align="center">
-  <a href="https://github.com/7jrb/cladx-switcher/releases/latest"><img src="./badges/release.svg" alt="Download the latest release"/></a>
-  <a href="https://github.com/7jrb/cladx-switcher/stargazers"><img src="./badges/stars.svg" alt="Stars"/></a>
-  <a href="https://github.com/7jrb/cladx-switcher/blob/main/LICENSE"><img src="./badges/license.svg" alt="License"/></a>
-</p>
-
-| What you get | How |
-|---|---|
-| 🪟 **Every account open at once** | each Claude Desktop account in its own isolated profile |
-| 📊 **Every limit in one place** | 5-hour and weekly usage, with reset times |
-| 🔁 **One-click session move** | a Claude Code session continues in another account when one hits its limit |
-| 🕒 **Recent activity** | find what you worked on last, and open it in its account |
-| ⌨️ **`cladx` command line** | the same powers for scripts and AI agents |
-
----
-
-### 🛠️ Tech stack
-
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=python,qt,ts,js,react,nodejs,cpp,html,css&theme=dark" alt="Python, Qt, TypeScript, JavaScript, React, Node.js, C++, HTML, CSS"/><br/>
-  <img src="https://skillicons.dev/icons?i=git,github,githubactions,vercel,windows,linux,vscode,figma&theme=dark" alt="Git, GitHub, GitHub Actions, Vercel, Windows, Linux, VS Code, Figma"/>
-</p>
-
----
-
-### 📊 GitHub stats
-
-<p align="center">
-  <img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=7jrb&theme=github_dark" alt="Profile details" width="100%"/>
-</p>
-<p align="center">
-  <img src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=7jrb&theme=github_dark" alt="Stats" height="170"/>
-  <img src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=7jrb&theme=github_dark" alt="Most used languages" height="170"/>
-</p>
-<p align="center">
-  <img src="https://streak-stats.demolab.com?user=7jrb&theme=github-dark-blue&hide_border=true&background=0D1117&ring=E07A5F&fire=E07A5F&currStreakLabel=D8B98A" alt="Contribution streak"/>
-</p>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/snake-dark.svg"/>
-  <img src="./assets/snake.svg" alt="A snake eating my contribution graph" width="100%"/>
-</picture>
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:1A1412,100:E07A5F&height=110&section=footer" alt="" width="100%"/>
+<img src="./assets/footer.svg" width="100%" alt="Thanks for reading. A white meadow on black, with a butterfly rising into the sky.">
