@@ -23,16 +23,16 @@ I build desktop tools around Claude and AI coding agents, and I like apps that f
 <br clear="right">
 
 <p align="center">
-  <img src="./assets/stack-python.svg" width="160" alt="Python">
-  <img src="./assets/stack-cpp.svg" width="160" alt="C++">
-  <img src="./assets/stack-rust.svg" width="160" alt="Rust">
-  <img src="./assets/stack-js.svg" width="160" alt="JavaScript">
-  <img src="./assets/stack-html.svg" width="160" alt="HTML">
-  <img src="./assets/stack-react.svg" width="160" alt="React">
-  <img src="./assets/stack-mongodb.svg" width="160" alt="MongoDB">
-  <img src="./assets/stack-docker.svg" width="160" alt="Docker">
-  <img src="./assets/stack-git.svg" width="160" alt="Git">
-  <img src="./assets/stack-actions.svg" width="160" alt="GitHub Actions">
+  <img src="./assets/stack-python.svg" width="144" alt="Python">
+  <img src="./assets/stack-cpp.svg" width="144" alt="C++">
+  <img src="./assets/stack-rust.svg" width="144" alt="Rust">
+  <img src="./assets/stack-js.svg" width="144" alt="JavaScript">
+  <img src="./assets/stack-html.svg" width="144" alt="HTML">
+  <img src="./assets/stack-react.svg" width="144" alt="React">
+  <img src="./assets/stack-mongodb.svg" width="144" alt="MongoDB">
+  <img src="./assets/stack-docker.svg" width="144" alt="Docker">
+  <img src="./assets/stack-git.svg" width="144" alt="Git">
+  <img src="./assets/stack-actions.svg" width="144" alt="GitHub Actions">
 </p>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/h-activity-dark.svg"><img src="./assets/h-activity.svg" width="490" alt="activity"></picture>
