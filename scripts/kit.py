@@ -46,6 +46,21 @@ def word(s, x, y, cap, cls="ink", anchor="start", extra=""):
     x -= {"start": 0, "middle": .5, "end": 1}[anchor] * word_width(s, cap)
     return f'<path class="{cls}" fill-rule="evenodd" transform="translate({x:.2f} {y:.2f}) scale({cap})" d="{LETTERS[s]["d"]}" {extra}/>'
 
+def written(s, x, y, cap, at, dur, cls="ink"):
+    """word(), uncovered from left to right as if it were being written. Needs WRITE in the css."""
+    w = word_width(s, cap) + 6
+    return (f'<clipPath id="w"><rect class="wr" y="0" width="{w:.1f}" height="{y + cap:.0f}" '
+            f'style="transform:translateX({x - 3}px);--x:{x - 3}px;animation-duration:{dur}s;animation-delay:{at}s"/></clipPath>'
+            f'<g clip-path="url(#w)">{word(s, x, y, cap, cls)}</g>')
+
+WRITE = (".wr{animation:wr 1s cubic-bezier(.4,0,.3,1) backwards}"
+         "@keyframes wr{from{transform:translateX(var(--x)) scaleX(0)}}")
+
+def rise(at, dy=8, dur=.6):
+    """Css for a graphic whose whole body sits in <g class="rise">: it fades in while moving up into place."""
+    return (f".rise{{animation:rise {dur}s cubic-bezier(.2,.7,.2,1) {at:.2f}s backwards}}"
+            f"@keyframes rise{{from{{opacity:0;transform:translateY({dy}px)}}}}")
+
 def number(n, x, y, cap, cls="ink"):
     """Any whole number, set from the ten drawn digits (a thin space splits thousands)."""
     out = []

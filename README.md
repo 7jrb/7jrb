@@ -2,18 +2,11 @@
 
 ### <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/h-hi-dark.svg"><img src="./assets/h-hi.svg" width="300" alt="Hi, I'm Tevad"></picture>
 
-```python
-tevad = {
-    "role":  "AI engineer",
-    "code":  ["Python", "C++", "Rust", "JavaScript", "HTML"],
-    "tools": ["React", "MongoDB", "Docker", "Git"],
-    "ships": "GitHub Actions",
-}
-```
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/intro-code-dark.svg"><img src="./assets/intro-code.svg" width="490" alt="Role: AI engineer. Code: Python, C++, Rust, JavaScript, HTML. Tools: React, MongoDB, Docker, Git. Ships: GitHub Actions."></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/h-about-dark.svg"><img src="./assets/h-about.svg" width="490" alt="about"></picture>
 
-I build desktop tools around Claude and AI coding agents, and I like apps that feel fast. On the side I make Roblox games.
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/intro-about-dark.svg"><img src="./assets/intro-about.svg" width="490" alt="I build desktop tools around Claude and AI coding agents, and I like apps that feel fast. On the side I make Roblox games."></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/h-code-dark.svg"><img src="./assets/h-code.svg" width="490" alt="things I code with"></picture>
 

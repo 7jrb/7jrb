@@ -71,9 +71,10 @@ def tile(key, icon, label, n):
     if rest:
         body = draw(rest, n * .7) + body
     kit.save(f"stack-{key}.svg", kit.svg(160, 166, label, f"{label} logo in glowing outlines",
-        '<rect width="160" height="166" rx="18" fill="#000"/>'
+        '<g class="rise"><rect width="160" height="166" rx="18" fill="#000"/>'
         f'<svg x="{CX - S / 2}" y="{CY - S / 2}" width="{S}" height="{S}" viewBox="0 0 24 24" overflow="visible">{body}</svg>'
-        + kit.word(label, 80, 150, 12.5, anchor="middle"), CSS.replace("\n", "")), themed=False)
+        + kit.word(label, 80, 150, 12.5, anchor="middle") + "</g>",
+        CSS.replace("\n", "") + kit.rise(.3 + n * .09, 14, .8)), themed=False)
 
 
 if __name__ == "__main__":
