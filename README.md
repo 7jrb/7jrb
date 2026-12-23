@@ -1,4 +1,4 @@
-<img src="./assets/portrait.svg" width="320" align="right" alt="Tevad, AI engineer in Riyadh. Glowing outline of a boy looking up with a butterfly on his nose.">
+<img src="./assets/portrait.svg" width="320" align="right" alt="Tevad, AI engineer. Glowing outline of a boy looking up with a butterfly on his nose.">
 
 ### <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/h-hi-dark.svg"><img src="./assets/h-hi.svg" width="300" alt="Hi, I'm Tevad"></picture>
 
