@@ -5,7 +5,6 @@
 ```python
 tevad = {
     "role":  "AI engineer",
-    "base":  "Riyadh",
     "code":  ["Python", "C++", "Rust", "JavaScript", "HTML"],
     "tools": ["React", "MongoDB", "Docker", "Git"],
     "ships": "GitHub Actions",
