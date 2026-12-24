@@ -23,9 +23,10 @@ art = np.asarray(Image.open(os.path.join(kit.HERE, "art", "banner.webp")).conver
 KEYS = {"code": [(160, 137), (282, 169), (284, 188), (251, 285), (131, 252), (131, 230)],
         "bag": [(1736, 186), (1846, 155), (1859, 162), (1878, 264), (1768, 301), (1755, 291)],
         "term": [(1714, 368), (1839, 387), (1843, 406), (1801, 516), (1682, 489), (1675, 469)]}
+# The artwork has a butterfly here. The page already has one on the boy, over the calendar and in the footer, so it is painted out.
 WING = [(319, 175), (335, 164), (356, 167), (389, 189), (430, 239), (448, 290), (446, 309), (433, 318), (420, 338), (401, 352), (398, 362), (372, 373), (354, 365),
         (344, 350), (328, 316), (326, 302), (334, 268), (320, 210)]
-HINGE = (446, 310)
+BODY = [(424, 284), (464, 281), (474, 292), (484, 306), (485, 324), (470, 376), (424, 378)]   # its body and legs
 BLADE = [(248, 470), (330, 428), (1392, 186), (1400, 224), (560, 416)]
 RING = (1010, 326, 196, 326)      # centre, inner and outer radius
 CLOUDS = [(0, 440), (120, 460), (330, 500), (560, 540), (690, 520), (1290, 545), (1420, 520), (1680, 500), (2000, 430), (2000, 667), (0, 667)]
@@ -65,11 +66,15 @@ def white(light, under):
 
 def build():
     base = art.copy()
-    holes = sum(region(p, 16) for p in [*KEYS.values(), WING]) > 0
+    holes = sum(region(p, 16) for p in [*KEYS.values(), WING]) + region(BODY, 2) > 0
     # Sky behind the pieces that move away: filled in small, where the picture is smooth, then blended back.
     s = 4; small = cv2.resize(base.astype(np.uint8), (W // s, H // s), interpolation=cv2.INTER_AREA)
     hole = cv2.dilate(cv2.resize(holes.astype(np.uint8), (W // s, H // s), interpolation=cv2.INTER_NEAREST), np.ones((3, 3), np.uint8))
     sky = cv2.resize(nd.gaussian_filter(cv2.inpaint(small, hole, 9, cv2.INPAINT_TELEA).astype(float), 2.2), (W, H), interpolation=cv2.INTER_CUBIC)
+    # Where the butterfly was, the lettering's glow would leak in; there the sky takes each row's tone from beside it.
+    side = nd.gaussian_filter1d(np.percentile(art[:, round(286 * K):round(318 * K)], 30, axis=1), 9)
+    gone = nd.gaussian_filter((region(WING, 22) + region(BODY, 8) > 0).astype(float), 7)
+    sky = sky * (1 - gone) + side[:, None] * gone
     blend = nd.gaussian_filter(holes.astype(float), 4.5)
     base = base * (1 - blend) + (sky + np.random.default_rng(3).normal(0, 1.1, sky.shape)) * blend
 
@@ -93,7 +98,7 @@ def build():
     img = lambda a: f'<image {full} href="{uri(np.full((H, W), 255.0), a, 30, 72)}"/>'
     half = lambda a: f'<image {full} href="{uri(np.full((H // 2, W // 2), 255.0), cv2.resize(a, (W // 2, H // 2), interpolation=cv2.INTER_AREA), 30, 70)}"/>'
     P = lambda x, y: (x * K / PX, y * K / PX)
-    rx, ry = P(*RING[:2]); hx, hy = P(*HINGE)
+    rx, ry = P(*RING[:2])
     css = ("@keyframes in{from{opacity:0}}.all{animation:in 1.6s ease-out backwards}"
            f".zoom{{transform-origin:{OW / 2}px {OH / 2}px;animation:zoom 9s ease-in-out infinite alternate}}@keyframes zoom{{from{{transform:scale(1.004)}}to{{transform:scale(1.022)}}}}"
            ".breath{animation:breath 4.5s ease-in-out infinite alternate}@keyframes breath{from{opacity:.12}to{opacity:.78}}"
@@ -102,7 +107,6 @@ def build():
            ".c1{animation:c1 17s ease-in-out infinite alternate}@keyframes c1{from{transform:translate(-7px,1px)}to{transform:translate(8px,-2px)}}"
            ".c2{animation:c2 6.5s ease-in-out infinite alternate}@keyframes c2{from{opacity:.7}to{opacity:1}}"
            ".s1{animation:s1 7s ease-in-out infinite alternate}@keyframes s1{from{transform:translate(-2.5px,2px);opacity:.55}to{transform:translate(3px,-2.500px);opacity:1}}"
-           f".wing{{transform-origin:{hx:.1f}px {hy:.1f}px;animation:wing 3.4s ease-in-out infinite}}@keyframes wing{{0%,56%,100%{{transform:none}}14%{{transform:scaleX(.62) skewY(5deg)}}28%{{transform:scaleX(1.03)}}40%{{transform:scaleX(.72) skewY(3.500deg)}}}}"
            ".k{transform-box:fill-box;transform-origin:center;animation:k 6s ease-in-out infinite alternate}@keyframes k{from{transform:translateY(2.600px) rotate(-1.800deg)}to{transform:translateY(-3.200px) rotate(2deg)}}"
            ".gl{animation:gl 9s cubic-bezier(.45,0,.4,1) 1.5s infinite backwards}@keyframes gl{0%{transform:translate(0,0)}26%,100%{transform:translate(560px,-128px)}}"
            ".sw{animation:sw 9s cubic-bezier(.4,0,.5,1) 3.6s infinite backwards}@keyframes sw{0%{transform:translateX(0)}38%,100%{transform:translateX(760px)}}"
@@ -128,8 +132,8 @@ def build():
             f'<g class="breath">{half(glow)}</g>'
             f'<g mask="url(#bl)"><g class="gl"><rect x="{bx - 74:.1f}" y="{by - 60:.1f}" width="62" height="120" fill="url(#b)" transform="rotate({a:.1f} {bx:.1f} {by:.1f}) skewX(0)"/></g></g>'
             f'<g mask="url(#lt)"><g class="sw"><rect x="70" y="-40" width="120" height="380" fill="url(#b)" opacity=".85" transform="rotate(16 130 140)"/></g></g>'
-            f'<g class="wing">{cut(WING, 1.8, 3)}</g>{keys}{motes}</g></g></g>')
-    kit.save("banner.svg", kit.svg(OW, OH, "Tevad", "Tevad in glowing script across a katana and an ink ring, over a night of clouds. The light breathes, a butterfly moves its wing, and three keys float.", body, css), themed=False)
+            f'{keys}{motes}</g></g></g>')
+    kit.save("tevad.svg", kit.svg(OW, OH, "Tevad", "Tevad in glowing script across a katana and an ink ring, over a night of clouds. The light breathes and three keys float.", body, css), themed=False)
     return base, dict(cloud=cloud, smoke=smoke, spark=spark, glow=glow * 255, blade=blade * 255, letters=letters * 255)
 
 

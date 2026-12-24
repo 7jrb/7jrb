@@ -1,4 +1,4 @@
-<picture><img src="./assets/banner.svg" width="100%" alt="Tevad, in glowing script across a katana and an ink ring over a night of clouds. The light breathes, a butterfly moves its wing, and three keys float."></picture>
+<picture><img src="./assets/tevad.svg" width="100%" alt="Tevad, in glowing script across a katana and an ink ring over a night of clouds. The light breathes and three keys float."></picture>
 
 <img src="./assets/boy.svg" width="320" align="right" alt="Glowing outline of a boy looking up with a butterfly on his nose.">
 
