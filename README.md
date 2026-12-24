@@ -1,6 +1,6 @@
 <picture><img src="./assets/tevad.svg" width="100%" alt="Tevad, in glowing script across a katana and an ink ring over a night of clouds. The light breathes and three keys float."></picture>
 
-<img src="./assets/boy-butterfly.svg" width="320" align="right" alt="Glowing outline of a boy looking up with a butterfly on his nose.">
+<img src="./assets/boy-and-butterfly.svg" width="320" align="right" alt="Glowing outline of a boy looking up with a butterfly on his nose.">
 
 ### <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/h-hi-dark.svg"><img src="./assets/h-hi.svg" width="300" alt="Hi, I'm Tevad"></picture>
 

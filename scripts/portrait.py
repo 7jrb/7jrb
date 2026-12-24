@@ -4,7 +4,7 @@ import base64
 import io
 import os
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFilter
 import kit
 
 W, H, R = 736, 1078, 56
@@ -16,6 +16,10 @@ PRINT, FADE = 2.6, 1.4           # seconds: rows printing, then ASCII -> picture
 WING = [(222, 234), (232, 223), (246, 226), (266, 237), (285, 256), (301, 279), (303, 300), (303, 334), (299, 341), (291, 348), (281, 358), (271, 364), (256, 369), (243, 365),
         (229, 346), (227, 336), (224, 322), (232, 304), (238, 298), (232, 275), (225, 256)]
 HINGE = (303, 326)
+# Its head, body and feet, which sit on the nose; under them only a faint line of the nose shows, so that line is drawn in.
+BODY = [(301, 319), (302, 311), (308, 305), (316, 306), (323, 306), (328, 312), (327, 318), (331, 321), (331, 336), (319, 336), (311, 334), (303, 336), (301, 332), (305, 325)]
+SLIM = [(301, 319), (302, 311), (308, 305), (316, 305), (322, 307), (326, 312), (327, 318), (326, 324), (321, 330), (314, 334), (303, 336), (301, 332), (305, 325)]   # the part that flies: a rounded end
+NOSE = [(302.5, 340), (304.5, 337.4), (308, 336.6), (315, 336.4), (322, 336.8), (327, 338), (331, 340.3)]
 TRIP = 17                        # seconds from one take-off to the next
 # Where the butterfly is, from its place on the nose: (percent of the trip, x, y, lean in degrees, size).
 AWAY = [(27, 0, 0, 0, 1), (30, -9, -26, -6, 1), (34, 4, -78, 4, .97), (39, 58, -136, 16, .93), (44, 138, -168, 20, .9), (49, 222, -222, 17, .86), (54, 290, -390, 12, .82)]
@@ -64,13 +68,18 @@ def trip():
         beats.append((t, .34 if shut else 1.02)); shut = not shut; t += 1.05 if t < 27 or t > 84 else .82
     beats += [(90, .7), (93, 1), (97, .95), (100, 1)]
     wing = "@keyframes wing{" + "".join(f"{p:.2f}%{{transform:scaleX({v}) skewY({(1 - v) * 8:.1f}deg)}}" for p, v in beats) + "}"
-    return fly + wing + "@keyframes body{0%,24%,88%,100%{opacity:0}29%,83%{opacity:1}}"
+    return fly + wing + "@keyframes feel{0%,25%,87%,100%{opacity:0}29%,83%{opacity:1}}"
 
 
 def build():
     img = Image.open(SRC).convert("L")
     iw, ih = img.size
     still, wing, (wx, wy, ww, wh) = kit.lift(img, WING, patch=(-105, 0))
+    _, bug, (bx, by, bw, bh) = kit.lift(still, SLIM, 0, 1.3)
+    still = kit.lift(still, BODY, 1, .8, patch=(-150, 0))[0]
+    line = Image.new("L", (iw * 4, ih * 4)); ImageDraw.Draw(line).line([(x * 4, y * 4) for x, y in NOSE], fill=226, width=9, joint="curve")
+    line = line.resize((iw, ih), Image.LANCZOS).filter(ImageFilter.GaussianBlur(.55))
+    still = Image.fromarray(np.maximum(np.asarray(still), np.asarray(line)))
     raw = io.BytesIO(); still.save(raw, "JPEG", quality=93)
     k = W / iw
     ph = ih * W / iw
@@ -82,7 +91,7 @@ def build():
            "animation:row .5s ease-out backwards}"
            ".pic{animation:in %.1fs ease-in-out %.1fs backwards}"
            ".trip,.wing{transform-origin:%.1fpx %.1fpx}.trip{animation:trip %ds linear 4.4s infinite}.wing{animation:wing %ds ease-in-out 4.4s infinite}"
-           ".body{opacity:0;fill:#0a0a0a;stroke:#e8e8e8;stroke-width:1.3;stroke-linecap:round;animation:body %ds linear 4.4s infinite}"
+           ".feel{opacity:0;fill:none;stroke:#a8a8a8;stroke-width:1.1;stroke-linecap:round;animation:feel %ds linear 4.4s infinite}"
            "@keyframes in{from{opacity:0}}"
            "@keyframes out{from{opacity:1}to{opacity:0}}"
            "@keyframes row{0%%{opacity:0;fill:#fff}12%%{opacity:1;fill:#fff}}"
@@ -91,10 +100,10 @@ def build():
             f'<rect width="{W}" height="{H}" fill="#000"/><g transform="translate({x:.1f} {y:.1f}) scale({zoom:.4f})">'
             f'<g class="asc" aria-hidden="true">{ascii_rows(W, ph)}</g>'
             f'<g class="pic"><image width="{W}" height="{ph:g}" href="data:image/jpeg;base64,{base64.b64encode(raw.getvalue()).decode()}"/>'
-            f'<g class="trip"><g class="body"><path d="M307 311Q311 300 319 296M305 311Q305 299 310 291" fill="none"/><path d="M306 309Q311 314 307 326L301 343Q297 336 299 326Q301 314 306 309Z"/></g>'
+            f'<g class="trip"><image x="{bx * k:.2f}" y="{by * k:.2f}" width="{bw * k:.2f}" height="{bh * k:.2f}" href="{bug}"/><path class="feel" d="M319 308Q325 299 333 296M322 310Q330 304 338 304"/>'
             f'<image class="wing" x="{wx * k:.2f}" y="{wy * k:.2f}" width="{ww * k:.2f}" height="{wh * k:.2f}" href="{wing}"/></g></g></g></g>')
     return kit.svg(W, H, "Portrait", "Glowing outline of a boy looking up with a butterfly on his nose.", body, css)
 
 
 if __name__ == "__main__":
-    kit.save("boy-butterfly.svg", build(), themed=False)
+    kit.save("boy-and-butterfly.svg", build(), themed=False)
