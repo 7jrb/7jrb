@@ -9,14 +9,13 @@ import kit
 W = 490
 CODE = '''tevad = {
     "role":  "AI engineer",
-    "code":  ["Python", "C++", "Rust",
-              "JavaScript", "HTML"],
-    "tools": ["React", "MongoDB", "Docker", "Git"],
+    "code":  "Python, C++, Rust",
+    "ui":    "Qt, React",
     "ships": "GitHub Actions",
 }'''
-ABOUT = ["I build desktop tools around Claude and AI coding agents,",
-         "and I like apps that feel fast.",
-         "On the side I make Roblox games."]
+ABOUT = ["I build desktop tools for Claude and other AI coding agents.",
+         "I also made SGlassify, a Windows widget that lights up lyrics",
+         "word by word. In my spare time, I make Roblox games."]
 CODE_AT, PER_CHAR, LINE_PAUSE = .4, .011, .02      # seconds
 # Every picture starts with the page load, seen or not, so the waits below the first screen stay short.
 ABOUT_AT, PER_WORD = 1.3, .05

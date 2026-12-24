@@ -2,17 +2,31 @@
 
 ### <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/h-hi-dark.svg"><img src="./assets/h-hi.svg" width="300" alt="Hi, I'm Tevad"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/intro-code-dark.svg"><img src="./assets/intro-code.svg" width="490" alt="Role: AI engineer. Code: Python, C++, Rust, JavaScript, HTML. Tools: React, MongoDB, Docker, Git. Ships: GitHub Actions."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/intro-code-dark.svg"><img src="./assets/intro-code.svg" width="490" alt="Role: AI engineer. Code: Python, C++, Rust. UI: Qt, React. Ships: GitHub Actions."></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/h-about-dark.svg"><img src="./assets/h-about.svg" width="490" alt="about"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/intro-about-dark.svg"><img src="./assets/intro-about.svg" width="490" alt="I build desktop tools around Claude and AI coding agents, and I like apps that feel fast. On the side I make Roblox games."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/intro-about-dark.svg"><img src="./assets/intro-about.svg" width="490" alt="I build desktop tools for Claude and other AI coding agents. I also made SGlassify, a Windows widget that lights up lyrics word by word. In my spare time, I make Roblox games."></picture>
+
+<p>
+  <a href="https://discord.com/users/160827069205446658"><img src="./assets/link-discord.svg" height="34" alt="Discord"></a>
+  <a href="https://www.instagram.com/_tevad/"><img src="./assets/link-instagram.svg" height="34" alt="Instagram"></a>
+</p>
+
+<br clear="right">
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/h-projects-dark.svg"><img src="./assets/h-projects.svg" width="490" alt="Projects"></picture>
+
+<p align="center">
+  <a href="https://github.com/7jrb/cladx-switcher"><img src="./assets/project-cladx.svg" width="414" alt="Cladx Switcher, in development. Every Claude account in one dashboard: when one hits its limit, your session moves to the next. Python and Qt."></a>
+  <picture><img src="./assets/project-sglassify.svg" width="414" alt="SGlassify, in development. A glass music widget for Windows whose lyrics light up word by word. Written in Rust."></picture>
+</p>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/h-code-dark.svg"><img src="./assets/h-code.svg" width="490" alt="things I code with"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/tool-claude-dark.svg"><img src="./assets/tool-claude.svg" height="34" alt="Claude Code"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/tool-qt-dark.svg"><img src="./assets/tool-qt.svg" height="34" alt="Qt"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/tool-spark-dark.svg"><img src="./assets/tool-spark.svg" height="34" alt="Spark"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/tool-airflow-dark.svg"><img src="./assets/tool-airflow.svg" height="34" alt="Airflow"></picture>
-
-<br clear="right">
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/tool-claude-dark.svg"><img src="./assets/tool-claude.svg" height="34" alt="Claude Code"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/tool-qt-dark.svg"><img src="./assets/tool-qt.svg" height="34" alt="Qt"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/tool-spark-dark.svg"><img src="./assets/tool-spark.svg" height="34" alt="Spark"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/tool-airflow-dark.svg"><img src="./assets/tool-airflow.svg" height="34" alt="Airflow"></picture>
+</p>
 
 <p align="center">
   <img src="./assets/stack-python.svg" width="144" alt="Python">
@@ -31,13 +45,6 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/activity-dark.svg"><img src="./assets/activity.svg" width="100%" alt="Contributions in the last year, week by week"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/snake-dark.svg"><img src="./assets/snake.svg" width="100%" alt="A snake eating my contribution graph"></picture>
-
-<br>
-
-<p align="center">
-  <a href="https://discord.com/users/160827069205446658"><img src="./assets/link-discord.svg" height="34" alt="Discord"></a>
-  <a href="https://www.instagram.com/_tevad/"><img src="./assets/link-instagram.svg" height="34" alt="Instagram"></a>
-</p>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/garden-dark.svg"><img src="./assets/garden.svg" width="100%" alt="My contribution calendar: a snake eats the busy days and a butterfly brings them back"></picture>
 
 <img src="./assets/footer.svg" width="100%" alt="Thanks for reading. A white meadow on black, with a butterfly rising into the sky.">

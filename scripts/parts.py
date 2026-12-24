@@ -44,6 +44,7 @@ def chip(name, label, desc, at, icon=None, cls="mut", bold=False, solid=False):
 if __name__ == "__main__":
     kit.save("h-hi.svg", kit.svg(300, 48, "Hi, I'm Tevad", "Greeting", kit.written("Hi, I'm Tevad", 1, 36, 27, .1, 1.1), kit.WRITE))
     heading("h-about.svg", "About", 490, "Section heading: who I am", .9)
+    heading("h-projects.svg", "Projects", 490, "Section heading: apps I am building", 1.1)
     heading("h-code.svg", "Things I code with", 490, "Section heading: the languages and tools I use", 1.3)
     heading("h-activity.svg", "Activity", 490, "Section heading: my recent activity on GitHub", .1)
 

@@ -1,4 +1,4 @@
-"""Draws the live-data graphics: assets/activity.svg and assets/cladx.svg.
+"""Draws the live-data graphics: assets/activity.svg, assets/garden.svg and assets/cladx.svg.
 
 Everything is fetched and drawn in memory first; if any request fails the
 script exits non-zero before a file is touched, so the last good ones stay.
@@ -11,6 +11,7 @@ import urllib.request
 from html import escape
 from math import sqrt
 
+import garden
 import kit
 
 USER = os.environ.get("GITHUB_REPOSITORY_OWNER") or "7jrb"
@@ -19,7 +20,7 @@ API = "https://api.github.com"
 SHOW_PROJECTS = False  # the projects section is hidden for now
 QUERY = """query($user:String!,$owner:String!,$name:String!){
   user(login:$user){contributionsCollection{contributionCalendar{
-    totalContributions weeks{contributionDays{contributionCount}}}}}
+    totalContributions weeks{contributionDays{contributionCount contributionLevel weekday}}}}}
   repository(owner:$owner,name:$name){stargazerCount latestRelease{tagName}}
 }"""
 
@@ -65,6 +66,7 @@ def fetch(token):
     return {
         "total": calendar["totalContributions"],
         "weeks": [[d["contributionCount"] for d in w["contributionDays"]] for w in calendar["weeks"]],
+        "calendar": calendar["weeks"],
         "version": (repo["latestRelease"] or {}).get("tagName") or "none yet",
         "downloads": downloads,
         "stars": repo["stargazerCount"],
@@ -155,6 +157,7 @@ def main():
     try:
         d = fetch(token)
         files = {"activity.svg": activity(d["total"], d["weeks"])}
+        drawn = garden.files(d["calendar"])
         if SHOW_PROJECTS:
             files["cladx.svg"] = cladx(d["version"], d["downloads"], d["stars"])
     except Failed as e:
@@ -163,6 +166,8 @@ def main():
         sys.exit(f"stats: unexpected answer from GitHub ({type(e).__name__}); nothing written")
     for name, content in files.items():
         kit.save(name, content)
+    for name, content in drawn.items():      # already one file per theme
+        kit.save(name, content, themed=False)
     print(f"stats: {d['total']} contributions, {d['version']}, {d['downloads']} downloads, {d['stars']} stars")
 
 
