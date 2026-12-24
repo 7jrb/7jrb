@@ -13,9 +13,10 @@ CODE = '''tevad = {
     "ui":    "Qt, React",
     "ships": "GitHub Actions",
 }'''
-ABOUT = ["I build desktop tools for Claude and other AI coding agents.",
-         "I also made SGlassify, a Windows widget that lights up lyrics",
-         "word by word. In my spare time, I make Roblox games."]
+ABOUT = ["I build the tools I wish I had. If something slows me down",
+         "every day, I automate it or turn it into an app. I work on",
+         "AI agents, desktop apps, game systems, web stores and",
+         "Discord bots, end to end: UI/UX, code, motion and release."]
 CODE_AT, PER_CHAR, LINE_PAUSE = .4, .011, .02      # seconds
 # Every picture starts with the page load, seen or not, so the waits below the first screen stay short.
 ABOUT_AT, PER_WORD = 1.3, .05

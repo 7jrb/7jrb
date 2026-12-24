@@ -6,7 +6,7 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/h-about-dark.svg"><img src="./assets/h-about.svg" width="490" alt="about"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/intro-about-dark.svg"><img src="./assets/intro-about.svg" width="490" alt="I build desktop tools for Claude and other AI coding agents. I also made SGlassify, a Windows widget that lights up lyrics word by word. In my spare time, I make Roblox games."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/intro-about-dark.svg"><img src="./assets/intro-about.svg" width="490" alt="I build the tools I wish I had. If something slows me down every day, I automate it or turn it into an app. I work on AI agents, desktop apps, game systems, web stores and Discord bots, end to end: UI/UX, code, motion and release."></picture>
 
 <p>
   <a href="https://discord.com/users/160827069205446658"><img src="./assets/link-discord.svg" height="34" alt="Discord"></a>
