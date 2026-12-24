@@ -49,4 +49,4 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/garden-dark.svg"><img src="./assets/garden.svg" width="100%" alt="My contribution calendar: a snake eats the busy days and a butterfly brings them back"></picture>
 
-<img src="./assets/rainy-night.svg" width="100%" alt="Thanks for reading. A rainy night: a boy types by the light of his laptop while a cat sleeps next to a steaming cup.">
+<img src="./assets/thanks-for-reading.webp" width="100%" alt="Thanks for reading. A laptop types code, then 3D icons of programming languages burst out of its screen and turn into chrome letters, signed Tevad in neon.">
