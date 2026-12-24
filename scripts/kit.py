@@ -61,6 +61,24 @@ def rise(at, dy=8, dur=.6):
     return (f".rise{{animation:rise {dur}s cubic-bezier(.2,.7,.2,1) {at:.2f}s backwards}}"
             f"@keyframes rise{{from{{opacity:0;transform:translateY({dy}px)}}}}")
 
+def lift(img, points, grow=2, soft=1.4, halo=0, patch=None):
+    """Take a drawing off a dark picture: (picture without it, the drawing as a data URI, its box). Points outline it.
+    halo: how much further its glow is wiped off the picture. patch: (dx, dy) to clean background to fill the gap with."""
+    import base64, io
+    import numpy as np
+    from PIL import Image, ImageDraw, ImageFilter
+    shape = Image.new("L", img.size); ImageDraw.Draw(shape).polygon(points, fill=255); m = shape
+    m = m.filter(ImageFilter.MaxFilter(2 * grow + 1)).filter(ImageFilter.GaussianBlur(soft))
+    x0, y0, x1, y1 = m.getbbox(); a = np.asarray(img, float); k = np.asarray(m, float) / 255
+    dark = np.percentile(a[y0:y1, x0:x1], 12)            # the black it was drawn on
+    if halo:
+        wide = shape.filter(ImageFilter.MaxFilter(2 * (grow + halo) + 1)).filter(ImageFilter.GaussianBlur(halo / 3))
+        k = np.asarray(wide, float) / 255
+    fill = np.roll(a, (-patch[1], -patch[0]), (0, 1)) if patch else dark
+    rest = Image.fromarray((a * (1 - k) + fill * k).round().astype("uint8"))
+    piece = Image.merge("LA", (img, m)).convert("RGBA").crop((x0, y0, x1, y1)); b = io.BytesIO(); piece.save(b, "WEBP", quality=90, method=6)
+    return rest, "data:image/webp;base64," + base64.b64encode(b.getvalue()).decode(), (x0, y0, x1 - x0, y1 - y0)
+
 def number(n, x, y, cap, cls="ink"):
     """Any whole number, set from the ten drawn digits (a thin space splits thousands)."""
     out = []
