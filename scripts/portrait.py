@@ -59,4 +59,4 @@ def build():
 
 
 if __name__ == "__main__":
-    kit.save("portrait.svg", build(), themed=False)
+    kit.save("boy.svg", build(), themed=False)
