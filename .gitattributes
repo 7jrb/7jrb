@@ -1,0 +1,5 @@
+# The drawing scripts write LF; keep it on every machine so a rebuild on Windows shows only real changes.
+* text=auto eol=lf
+*.jpg binary
+*.webp binary
+*.ttf binary
